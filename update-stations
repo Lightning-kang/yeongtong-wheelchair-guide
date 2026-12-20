@@ -1,0 +1,42 @@
+
+name: Update Wheelchair Charging Stations
+
+on:
+  schedule:
+    - cron: "0 2 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stations:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run station update
+        env:
+          WHEELCHAIR_SECRET_KEY: ${{ secrets.WHEELCHAIR_SECRET_KEY }}
+        run: |
+          python yeongtong-wheelchair-guide-v2/scripts/update_stations.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add yeongtong-wheelchair-guide-v2/data/stations.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update wheelchair charging stations"
+            git push
+          else
+            echo "No station data changes."
+          fi
