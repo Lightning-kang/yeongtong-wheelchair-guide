@@ -1,0 +1,506 @@
+[
+  {
+    "id": "yeongtong-01",
+    "name": "영통구보건소",
+    "address": "경기도 수원시 영통구 영통로 396(영통동)",
+    "lat": 37.2568828,
+    "lon": 127.0697108,
+    "installation": "1층 진료실 앞",
+    "weekday": {
+      "start": "09:00",
+      "end": "18:00"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "N",
+    "manager": "경기도 수원시 영통구 영통구보건소",
+    "phone": "031-5191-8811",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-02",
+    "name": "광교호수공원",
+    "address": "경기도 수원시 영통구 광교호수공원로 102(하동)",
+    "lat": 37.27507907,
+    "lon": 127.0638036,
+    "installation": "관리사무소 입구(실외)",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "Y",
+    "phoneCharging": "N",
+    "manager": "경기도 수원시 공원녹지사업소",
+    "phone": "031-5191-4563",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-03",
+    "name": "벽적골공원",
+    "address": "경기도 수원시 영통구 덕영대로1555번길 60(영통동)",
+    "lat": 37.24867774,
+    "lon": 127.0618933,
+    "installation": "화장실 앞(실외)",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "Y",
+    "phoneCharging": "N",
+    "manager": "경기도 수원시 영통구 영통2동 벽적골공원",
+    "phone": "031-5191-8328",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-04",
+    "name": "광교노인복지관",
+    "address": "경기도 수원시 영통구 센트럴타운로22(이의동)",
+    "lat": 37.28969068,
+    "lon": 127.0567254,
+    "installation": "1층 출입구 앞(필로티 아래)",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "Y",
+    "phoneCharging": "N",
+    "manager": "광교노인복지관",
+    "phone": "031-8006-7400",
+    "dataDate": "2026-08-01",
+    "photo": "images/gwanggyo-senior.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
+  },
+  {
+    "id": "yeongtong-05",
+    "name": "수원컨벤션센터",
+    "address": "경기도 수원시 영통구 광교중앙로 140(하동)",
+    "lat": 37.2857405,
+    "lon": 127.0595696,
+    "installation": "1층 로비(1)",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "N",
+    "manager": "수원컨벤션센터 사업단",
+    "phone": "031-303-6000",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-06",
+    "name": "수원컨벤션센터",
+    "address": "경기도 수원시 영통구 광교중앙로 140(하동)",
+    "lat": 37.2857405,
+    "lon": 127.0595696,
+    "installation": "1층 로비(2)",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "N",
+    "manager": "수원컨벤션센터 사업단",
+    "phone": "031-303-6000",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-07",
+    "name": "수원컨벤션센터",
+    "address": "경기도 수원시 영통구 광교중앙로 140(하동)",
+    "lat": 37.2857405,
+    "lon": 127.0595696,
+    "installation": "1층 로비(3)",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "N",
+    "manager": "수원컨벤션센터 사업단",
+    "phone": "031-303-6000",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-08",
+    "name": "수원컨벤션센터",
+    "address": "경기도 수원시 영통구 광교중앙로 140(하동)",
+    "lat": 37.2857405,
+    "lon": 127.0595696,
+    "installation": "1층 로비(4)",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "N",
+    "manager": "수원컨벤션센터 사업단",
+    "phone": "031-303-6000",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-09",
+    "name": "영통구청",
+    "address": "경기도 수원시 영통구 효원로 407(매탄동)",
+    "lat": 37.25959894,
+    "lon": 127.0465078,
+    "installation": "1층 로비",
+    "weekday": {
+      "start": "09:00",
+      "end": "18:00"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "simultaneousUse": 2,
+    "air": "Y",
+    "phoneCharging": "N",
+    "manager": "경기도 수원시 영통구청",
+    "phone": "031-5191-3414",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-10",
+    "name": "광교2동주민센터",
+    "address": "경기도 수원시 영통구 법조로149번길 155",
+    "lat": 37.29225606,
+    "lon": 127.0701048,
+    "installation": "1층 화장실 앞",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "Y",
+    "phoneCharging": "N",
+    "manager": "경기도 수원시 영통구 광교2동주민센터",
+    "phone": "031-5191-8467",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-11",
+    "name": "매탄1동주민센터",
+    "address": "경기도 수원시 영통구 인계로189번길 119 (매탄동)",
+    "lat": 37.27050014,
+    "lon": 127.0405278,
+    "installation": "1층 정문 입구(실외)",
+    "weekday": {
+      "start": "09:00",
+      "end": "18:00"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "N",
+    "manager": "경기도 수원시 영통구 매탄1동주민센터",
+    "phone": "031-5191-8603",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-12",
+    "name": "광교중앙역환승센터",
+    "address": "경기도 수원시 영통구 도청로 45",
+    "lat": 37.28825862,
+    "lon": 127.0518988,
+    "installation": "상행 대합실 중앙",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "Y",
+    "manager": "경기도 수원시청",
+    "phone": "031-5191-2207",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-13",
+    "name": "광교중앙역환승센터",
+    "address": "경기도 수원시 영통구 도청로 45",
+    "lat": 37.28825862,
+    "lon": 127.0518988,
+    "installation": "하행 대합실 중앙",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "Y",
+    "manager": "경기도 수원시청",
+    "phone": "031-5191-2207",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-14",
+    "name": "영통종합사회복지관",
+    "address": "경기도 수원시 영통구 반달로 45",
+    "lat": 37.25068498,
+    "lon": 127.0773858,
+    "installation": "지하1층 수영장 입구(우측)",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "Y",
+    "manager": "영통종합사회복지관",
+    "phone": "031-201-8300",
+    "dataDate": "2026-08-01",
+    "photo": "images/yeongtong-welfare.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
+  },
+  {
+    "id": "yeongtong-15",
+    "name": "수원시장애인종합복지관",
+    "address": "경기도 수원시 영통구 창룡대로 255(이의동)",
+    "lat": 37.29554841,
+    "lon": 127.0360511,
+    "installation": "1층 출입구 방풍실 안쪽",
+    "weekday": {
+      "start": "09:00",
+      "end": "18:00"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "simultaneousUse": 2,
+    "air": "N",
+    "phoneCharging": "Y",
+    "manager": "수원시장애인종합복지관",
+    "phone": "031-207-1501",
+    "dataDate": "2026-08-01",
+    "photo": "images/suwon-disabled-welfare.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
+  },
+  {
+    "id": "yeongtong-16",
+    "name": "수원시장애인종합복지관",
+    "address": "경기도 수원시 영통구 창룡대로 255(이의동)",
+    "lat": 37.29554841,
+    "lon": 127.0360511,
+    "installation": "1층 출입구 방풍실 안쪽",
+    "weekday": {
+      "start": "09:00",
+      "end": "18:00"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "simultaneousUse": 2,
+    "air": "Y",
+    "phoneCharging": "Y",
+    "manager": "수원시장애인종합복지관",
+    "phone": "031-207-1501",
+    "dataDate": "2026-08-01",
+    "photo": "images/suwon-disabled-welfare.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
+  },
+  {
+    "id": "yeongtong-17",
+    "name": "매탄4동행정복지센터",
+    "address": "경기도 수원시 영통구 산남로 26-4",
+    "lat": 37.2651192,
+    "lon": 127.0487056,
+    "installation": "1층 출입구옆",
+    "weekday": {
+      "start": "09:00",
+      "end": "18:00"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "00:00"
+    },
+    "simultaneousUse": 2,
+    "air": "Y",
+    "phoneCharging": "Y",
+    "manager": "경기도 수원시 권선구 매탄4동행정복지센터",
+    "phone": "031-5191-8664",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  },
+  {
+    "id": "yeongtong-18",
+    "name": "광교호수공원",
+    "address": "경기도 수원시 영통구 광교호수로 129",
+    "lat": 37.28091792,
+    "lon": 127.0658564,
+    "installation": "자작나무쉼터 인근 자전거보관소",
+    "weekday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "saturday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "holiday": {
+      "start": "00:00",
+      "end": "23:59"
+    },
+    "simultaneousUse": 2,
+    "air": "Y",
+    "phoneCharging": "Y",
+    "manager": "경기도 수원시청",
+    "phone": "031-5191-2207",
+    "dataDate": "2026-08-01",
+    "photo": null,
+    "photoNote": null
+  }
+]
