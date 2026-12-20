@@ -24,8 +24,8 @@
     "manager": "경기도 수원시 공원녹지사업소",
     "phone": "031-5191-4563",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/gwanggyo-lake-park.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-03",
@@ -52,8 +52,8 @@
     "manager": "경기도 수원시 영통구 영통2동 벽적골공원",
     "phone": "031-5191-8328",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/byeokjeokgol-park.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-04",
@@ -136,8 +136,8 @@
     "manager": "경기도 수원시 영통구 영통구보건소",
     "phone": "031-5191-8811",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/yeongtong-health-center.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-12",
@@ -164,8 +164,8 @@
     "manager": "경기도 수원시청",
     "phone": "031-5191-2207",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/gwanggyo-exchange-center-up.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-13",
@@ -192,8 +192,8 @@
     "manager": "경기도 수원시청",
     "phone": "031-5191-2207",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/gwanggyo-exchange-center-down.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-14",
@@ -304,8 +304,8 @@
     "manager": "경기도 수원시 권선구 매탄4동행정복지센터",
     "phone": "031-5191-8664",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/maetan4-welfare.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-05",
@@ -332,8 +332,8 @@
     "manager": "수원컨벤션센터 사업단",
     "phone": "031-303-6000",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/suwon-convention-center.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-06",
@@ -360,8 +360,8 @@
     "manager": "수원컨벤션센터 사업단",
     "phone": "031-303-6000",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/suwon-convention-center.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-07",
@@ -388,8 +388,8 @@
     "manager": "수원컨벤션센터 사업단",
     "phone": "031-303-6000",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/suwon-convention-center.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-08",
@@ -416,8 +416,8 @@
     "manager": "수원컨벤션센터 사업단",
     "phone": "031-303-6000",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/suwon-convention-center.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-09",
@@ -444,8 +444,8 @@
     "manager": "경기도 수원시 영통구청",
     "phone": "031-5191-3414",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/yeongtong-office.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-10",
@@ -472,8 +472,8 @@
     "manager": "경기도 수원시 영통구 광교2동주민센터",
     "phone": "031-5191-8467",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/gwanggyo2-welfare.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   },
   {
     "id": "yeongtong-11",
@@ -500,7 +500,7 @@
     "manager": "경기도 수원시 영통구 매탄1동주민센터",
     "phone": "031-5191-8603",
     "dataDate": "2026-08-01",
-    "photo": null,
-    "photoNote": null
+    "photo": "images/maetan1-welfare.jpg",
+    "photoNote": "제공된 Pages 자료의 표 미리보기와 대조해 연결한 사진"
   }
 ]
