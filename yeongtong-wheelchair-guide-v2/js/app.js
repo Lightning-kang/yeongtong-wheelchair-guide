@@ -26,17 +26,16 @@ function initMap(){
 function focusStation(s){
   if(!valid(s)) return;
   const mapElement = el("map");
-  const mapTop = mapElement.getBoundingClientRect().top
-                 + window.scrollY;
-  window.scrollTo({
-    top: mapTop - 15,
-    behavior: "smooth"
+  mapElement.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+    inline: "nearest"
   });
   setTimeout(()=>{
     map.invalidateSize();
     map.setView([s.lat, s.lon], 17);
     markers.get(s.id)?.openPopup();
-  }, 400);
+  }, 600);
 }
 function addMarkers(){
  for(const s of stations){
@@ -137,7 +136,6 @@ async function start(){
  if(b.dataset.action==="map"&&valid(s)){
    focusStation(s);
  }
- 
  if(b.dataset.action==="route"&&valid(s)){
    focusStation(s);
    showRoute(s);
