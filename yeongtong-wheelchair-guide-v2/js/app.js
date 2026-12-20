@@ -1,7 +1,14 @@
 const DATA_URL = "data/stations.json";
 const ROUTE_URL = "https://valhalla1.openstreetmap.de/route";
 const INITIAL_CENTER = [37.263,127.071];
-let map, stations=[], current=null, currentMarker=null, markers=new Map(), routeLine=null;
+
+let map, stations=[], current=null, currentMarker=null;
+let markers=new Map(), routeLine=null;
+let watchId=null;
+let routeDestination=null;
+let lastRouteOrigin=null;
+let lastRouteAt=0;
+let isRouting=false;
 
 const el=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -68,18 +75,64 @@ function render(){
  }).join("");
 }
 function locate(){
- if(!navigator.geolocation){el("gps-status").textContent="이 브라우저는 위치 기능을 지원하지 않습니다.";return;}
- el("gps-status").textContent="현재 위치 확인 중...";
- navigator.geolocation.getCurrentPosition(pos=>{
-  current={lat:pos.coords.latitude,lon:pos.coords.longitude};
-  if(currentMarker)map.removeLayer(currentMarker);
-  currentMarker=L.marker([current.lat,current.lon],{icon:L.divIcon({className:"",html:'<div class="user-marker"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(map).bindPopup("현재 위치");
-  map.setView([current.lat,current.lon],15);
-  el("gps-status").textContent=`위치 확인 완료 · 위치 정확도 약 ${Math.round(pos.coords.accuracy)}m`;
-  render();
- },err=>{
-  el("gps-status").textContent=err.code===1?"위치 권한이 거부되었습니다. 브라우저 설정에서 허용해 주세요.":err.code===3?"위치 확인 시간이 초과되었습니다. 다시 시도해 주세요.":"현재 위치를 확인하지 못했습니다. GPS 설정을 확인해 주세요.";
- },{enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+  if(!navigator.geolocation){
+    el("gps-status").textContent="이 브라우저는 위치 기능을 지원하지 않습니다.";
+    return;
+  }
+  if(watchId!==null){
+    el("gps-status").textContent="실시간 위치 추적 중입니다.";
+    return;
+  }
+  el("gps-status").textContent="실시간 위치 확인 중...";
+  watchId=navigator.geolocation.watchPosition(pos=>{
+    const previous=current;
+    current={
+      lat:pos.coords.latitude,
+      lon:pos.coords.longitude
+    };
+    const latlng=[current.lat,current.lon];
+    if(!currentMarker){
+      currentMarker=L.marker(latlng,{
+        icon:L.divIcon({
+          className:"",
+          html:'<div class="user-marker"></div>',
+          iconSize:[18,18],
+          iconAnchor:[9,9]
+        })
+      }).addTo(map).bindPopup("현재 위치");
+    }else{
+      currentMarker.setLatLng(latlng);
+    }
+    el("gps-status").textContent=
+      `실시간 위치 추적 중 · 정확도 약 ${Math.round(pos.coords.accuracy)}m`;
+    render();
+    if(routeDestination && !map.getBounds().pad(-0.2).contains(latlng)){
+      map.panTo(latlng,{animate:true,duration:0.4});
+    }
+    if(routeDestination && routeLine && !isRouting &&
+       pos.coords.accuracy<=35){
+      const moved=lastRouteOrigin
+        ? kmDistance(lastRouteOrigin,current)*1000
+        : 0;
+      const deviation=distanceFromRoute(current);
+      const now=Date.now();
+      if((moved>=35 || deviation>=30) &&
+         now-lastRouteAt>=15000){
+        showRoute(routeDestination);
+      }
+    }
+  },err=>{
+    el("gps-status").textContent=
+      err.code===1
+      ?"위치 권한이 거부되었습니다. 브라우저 설정에서 허용해 주세요."
+      :err.code===3
+      ?"위치 확인 시간이 초과되었습니다. GPS를 다시 확인해 주세요."
+      :"현재 위치를 확인하지 못했습니다.";
+  },{
+    enableHighAccuracy:true,
+    timeout:20000,
+    maximumAge:3000
+  });
 }
 function decodePolyline(str,precision=6){
  let i=0,lat=0,lon=0,out=[],factor=10**precision;
@@ -94,42 +147,120 @@ function decodePolyline(str,precision=6){
  }
  return out;
 }
+function distanceFromRoute(point){
+  if(!routeLine) return Infinity;
+  const points=routeLine.getLatLngs();
+  if(points.length<2) return Infinity;
+  const latScale=111320;
+  const lonScale=111320*Math.cos(point.lat*Math.PI/180);
+  const px=point.lon*lonScale;
+  const py=point.lat*latScale;
+  let minDistance=Infinity;
+  for(let i=0;i<points.length-1;i++){
+    const a=points[i];
+    const b=points[i+1];
+    const ax=a.lng*lonScale;
+    const ay=a.lat*latScale;
+    const bx=b.lng*lonScale;
+    const by=b.lat*latScale;
+    const dx=bx-ax;
+    const dy=by-ay;
+    const length=dx*dx+dy*dy;
+    let t=length===0?0:
+      ((px-ax)*dx+(py-ay)*dy)/length;
+    t=Math.max(0,Math.min(1,t));
+    const x=ax+t*dx;
+    const y=ay+t*dy;
+    const distance=Math.hypot(px-x,py-y);
+    minDistance=Math.min(minDistance,distance);
+  }
+  return minDistance;
+}
 async function showRoute(s){
- if(!current){alert("먼저 현재 위치를 확인해 주세요.");return;}
- el("route-box").hidden=false;el("route-title").textContent=`${s.name}까지 경로`;
- el("route-info").textContent="자동 경로 계산 중입니다...";el("instructions").innerHTML="";
- if(routeLine)map.removeLayer(routeLine);
- const request={
-  locations:[{lat:current.lat,lon:current.lon},{lat:s.lat,lon:s.lon}],
-  costing:"pedestrian",
-  costing_options:{pedestrian:{type:"wheelchair",walking_speed:3,max_grade:8,step_penalty:600}},
-  units:"kilometers",shape_format:"polyline6",
-  directions_options:{units:"kilometers",language:"ko-KR"}
- };
- try{
-  const res=await fetch(`${ROUTE_URL}?json=${encodeURIComponent(JSON.stringify(request))}`);
-  if(!res.ok)throw new Error(`경로 서버 응답 ${res.status}`);
-  const json=await res.json();
-  const trip=json.trip,leg=trip?.legs?.[0];
-  if(!leg?.shape)throw new Error("경로를 찾지 못했습니다.");
-  const coords=decodePolyline(leg.shape);
-  routeLine=L.polyline(coords,{color:"#1769d2",weight:7,opacity:.88}).addTo(map);
-  map.fitBounds(routeLine.getBounds(),{padding:[25,25]});
-  const dist=trip.summary?.length;
-  const mins=Math.round((trip.summary?.time||0)/60);
-  el("route-info").textContent=`경로 거리 약 ${Number(dist).toFixed(2)}km · 예상 ${mins}분 (참고값)`;
-  el("instructions").innerHTML=(leg.maneuvers||[]).map(m=>`<li>${esc(m.instruction||"경로를 따라 이동하세요.")}</li>`).join("")||"<li>지도에 표시된 선을 참고하세요.</li>";
- }catch(e){
-  el("route-info").textContent="자동 경로를 불러오지 못했습니다. 목적지 위치를 지도에서 확인하거나 잠시 후 다시 시도해 주세요.";
-  el("instructions").innerHTML=`<li>${esc(e.message)}</li>`;
-  map.setView([s.lat,s.lon],16);markers.get(s.id)?.openPopup();
- }
+  if(!current){
+    alert("먼저 현재 위치를 확인해 주세요.");
+    return;
+  }
+  if(isRouting) return;
+  isRouting=true;
+  routeDestination=s;
+  lastRouteAt=Date.now();
+  const origin={...current};
+  el("route-box").hidden=false;
+  el("route-title").textContent=`${s.name}까지 경로`;
+  el("route-info").textContent="경로 계산 중...";
+  el("instructions").innerHTML="";
+  const request={
+    locations:[
+      {lat:origin.lat,lon:origin.lon},
+      {lat:s.lat,lon:s.lon}
+    ],
+    costing:"pedestrian",
+    costing_options:{
+      pedestrian:{
+        type:"wheelchair",
+        walking_speed:3,
+        max_grade:8,
+        step_penalty:600
+      }
+    },
+    units:"kilometers",
+    shape_format:"polyline6",
+    directions_options:{
+      units:"kilometers",
+      language:"ko-KR"
+    }
+  };
+  try{
+    const res=await fetch(
+      `${ROUTE_URL}?json=${encodeURIComponent(JSON.stringify(request))}`
+    );
+    if(!res.ok) throw new Error("경로 서버 응답 오류");
+    const json=await res.json();
+    const trip=json.trip;
+    const leg=trip?.legs?.[0];
+    if(!leg?.shape) throw new Error("경로를 찾지 못했습니다.");
+    const coords=decodePolyline(leg.shape);
+    if(routeLine) map.removeLayer(routeLine);
+    routeLine=L.polyline(coords,{
+      color:"#1769d2",
+      weight:7,
+      opacity:.88
+    }).addTo(map);
+    lastRouteOrigin=origin;
+    map.fitBounds(routeLine.getBounds(),{
+      padding:[25,25]
+    });
+    const dist=trip.summary?.length;
+    const mins=Math.round((trip.summary?.time||0)/60);
+    el("route-info").textContent=
+      `경로 거리 약 ${Number(dist).toFixed(2)}km · 예상 ${mins}분 (참고값)`;
+    el("instructions").innerHTML=
+      (leg.maneuvers||[])
+      .map(m=>`<li>${esc(m.instruction||"경로를 따라 이동하세요.")}</li>`)
+      .join("") || "<li>지도에 표시된 선을 참고하세요.</li>";
+  }catch(e){
+    el("route-info").textContent=
+      "자동 경로를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+    el("instructions").innerHTML=
+      `<li>${esc(e.message)}</li>`;
+  }finally{
+    isRouting=false;
+  }
 }
 async function start(){
  initMap();
  el("gps-btn").addEventListener("click",locate);
  el("sort").addEventListener("change",render);
- el("route-close").addEventListener("click",()=>{el("route-box").hidden=true;if(routeLine){map.removeLayer(routeLine);routeLine=null;}});
+ el("route-close").addEventListener("click",()=>{
+  el("route-box").hidden=true;
+  if(routeLine){
+    map.removeLayer(routeLine);
+    routeLine=null;
+  }
+  routeDestination=null;
+  lastRouteOrigin=null;
+ });
  el("stations").addEventListener("click",e=>{
   const b=e.target.closest("button[data-action]");if(!b)return;
   const s=stations.find(x=>x.id===b.dataset.id);if(!s)return;
