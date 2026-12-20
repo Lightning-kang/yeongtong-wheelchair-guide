@@ -23,6 +23,18 @@ function initMap(){
  map=L.map("map").setView(INITIAL_CENTER,13);
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
 }
+function focusStation(s){
+  if(!valid(s)) return;
+  el("map").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+  requestAnimationFrame(()=>{
+    map.invalidateSize({pan:false});
+    map.setView([s.lat, s.lon], 17);
+    markers.get(s.id)?.openPopup();
+  });
+}
 function addMarkers(){
  for(const s of stations){
   if(!valid(s))continue;
