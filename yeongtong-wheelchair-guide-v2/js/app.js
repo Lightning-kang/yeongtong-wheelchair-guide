@@ -131,8 +131,14 @@ async function start(){
  el("stations").addEventListener("click",e=>{
   const b=e.target.closest("button[data-action]");if(!b)return;
   const s=stations.find(x=>x.id===b.dataset.id);if(!s)return;
-  if(b.dataset.action==="map"&&valid(s)){map.setView([s.lat,s.lon],17);markers.get(s.id)?.openPopup();}
-  if(b.dataset.action==="route"&&valid(s))showRoute(s);
+ if(b.dataset.action==="map"&&valid(s)){
+   focusStation(s);
+ }
+ 
+ if(b.dataset.action==="route"&&valid(s)){
+   focusStation(s);
+   showRoute(s);
+ }
  });
  try{
   const res=await fetch(DATA_URL);if(!res.ok)throw new Error("충전소 데이터 파일을 불러오지 못했습니다.");
