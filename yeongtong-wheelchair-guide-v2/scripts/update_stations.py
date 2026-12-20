@@ -174,8 +174,17 @@ def convert_station(item, old_station=None):
 
     key = make_key(name, address, installation)
 
-    lat = float(item.get("latitude") or 0)
-    lon = float(item.get("longitude") or 0)
+    lat_raw = str(item.get("latitude") or "").strip()
+    lon_raw = str(item.get("longitude") or "").strip()
+    
+    if not lat_raw or not lon_raw:
+        raise ValueError(f"좌표 누락: {name}")
+    
+    lat = float(lat_raw)
+    lon = float(lon_raw)
+    
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise ValueError(f"좌표 오류: {name}")
 
     if not name or not address:
         raise ValueError("시설명 또는 주소가 누락되었습니다.")
@@ -250,9 +259,10 @@ def main():
         if is_yeongtong(item)
     ]
 
-    if not filtered:
+    if len(filtered) < max(1, len(old_data) // 2):
         raise RuntimeError(
-            "영통구 데이터가 0건입니다. 기존 파일을 유지합니다."
+            f"영통구 데이터가 비정상적으로 적습니다: "
+            f"{len(filtered)}개. 기존 파일을 유지합니다."
         )
 
     new_data = []
